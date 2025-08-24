@@ -1,0 +1,27 @@
+pipeline:
+  kafka_topic: "ad-events"
+  search_index: "embedding-store"
+  recommendation_engine: "cosine_similarity"
+  enable_ab_testing: true
+  timeout_ms: 60
+
+flink:
+  parallelism: 4
+  checkpointing: true
+  restart_strategy: "fixed-delay"
+  max_retries: 3
+
+monitoring:
+  airflow_dag: "ads_pipeline_dag"
+  prometheus_enabled: true
+  grafana_dashboard: "ads_dashboard"
+
+ranking_models:
+  lightgbm_model_path: "./models/lightgbm_ranker.txt"
+  xgboost_model_path: "./models/xgboost_ranker.json"
+
+cache:
+  redis:
+    host: "localhost"
+    port: 6379
+    ttl_seconds: 300

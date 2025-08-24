@@ -1,0 +1,11 @@
+kafka-python==2.0.2
+apache-flink==1.17.0
+redis==5.0.1
+lightgbm==4.3.0
+xgboost==2.0.3
+SQLAlchemy==2.0.29
+psycopg2-binary==2.9.9
+apache-airflow==2.8.1
+prometheus-client==0.20.0
+grafana-api==1.1.1
+pytest==8.2.2
